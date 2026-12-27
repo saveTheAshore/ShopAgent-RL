@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "shopping-grpo"
 version = "0.1.0"
 description = "ShopSimulator shopping-agent post-training and trajectory evaluation"
-readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
   "tqdm>=4.66,<5",
