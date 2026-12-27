@@ -1,0 +1,65 @@
+{
+  "schema_version": "shopping-m6-5-rerun-audit-v1",
+  "task": "M6-5 step300",
+  "status": "verified",
+  "generated_at_utc": "2026-12-27T03:12:47.565244+00:00",
+  "freeze_manifest": "outputs/evaluation/final200-clean-freeze-m6-step300.json",
+  "evaluation_tasks_sha256": "d99112a20ef47534c27a32e4b38229bf048dcc6b06fef2e3e919aac3093662f5",
+  "repository_revision": {
+    "git_metadata_available": false,
+    "source_file_hashes_match_local_workspace": true
+  },
+  "model": {
+    "version": "GRPO resume-110-to-400 global_step_300 actor export",
+    "checkpoint": "outputs/models/grpo-resume-110-to-400/global_step_300/actor",
+    "path": "server:./outputs/models/grpo-step300-merged",
+    "base_model": "outputs/models/sft-curriculum/stage-c/merged",
+    "parameterization": "base weights plus LoRA adapter",
+    "lora_adapter_path": "server:./outputs/models/grpo-step300-merged/lora_adapter",
+    "files_sha256": {
+      "outputs/models/grpo-step300-merged/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "outputs/models/grpo-step300-merged/config.json": "5a8a6a238436b1ccdf2d2a92defd7eb7376986b2e6faa2ebbeb7c51da645693d",
+      "outputs/models/grpo-step300-merged/generation_config.json": "4775156af5f3183b603703a43c3506de9a079e63497871e0886c196de5a484b9",
+      "outputs/models/grpo-step300-merged/lora_adapter/adapter_config.json": "b69578b249d6531d5224427db7bb57ab06b539d6cdafbb9f2da6187db79a265d",
+      "outputs/models/grpo-step300-merged/lora_adapter/adapter_model.safetensors": "bd983bf7148ffa230eb9aa43cc09c0efcef8c1c93c50ebd0d6e301842aeff240",
+      "outputs/models/grpo-step300-merged/model.safetensors": "eb8841e984a68a421670ac24b6242f9c4f0059722e869d6d01db4cdb0e7cec36",
+      "outputs/models/grpo-step300-merged/processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+      "outputs/models/grpo-step300-merged/tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "outputs/models/grpo-step300-merged/tokenizer_config.json": "792fa3f0cb88b111e54ef3134c873531008c4df471d108da17903426e308aa7b"
+    },
+    "provenance_note": "The exported policy uses the SFT base tensor plus the separately hashed LoRA adapter.",
+    "local_copy_completed": false
+  },
+  "checkpoint_source": {
+    "path": "outputs/models/grpo-resume-110-to-400/global_step_300/actor",
+    "actor_model_file_sha256": "5142ae6a2c6b379fc97cd91b2bdb58fa1550f0a9440274a881ecdf78cf87dbc4",
+    "actor_model_file_bytes": 10981628705,
+    "export_log": "outputs/models/export-step300.log"
+  },
+  "source_hashes_verified": {
+    "scripts/evaluate_shop_benchmark.py": "94af530e120debb0b164a145b594d204eada5312269085e40b035e2cf60908cf",
+    "scripts/serve_model.sh": "23150e03b638292e1ceca09aae7427939f4bc65942b22681ac207f649fd8db58",
+    "configs/grpo.yaml": "924f59eee4d46413f7eb677e5f1cde57f105bd9cf3db1ccd10d5d71a0bd1d419",
+    "configs/agent_loop.yaml": "64e31ca42a06cfd3b40f19ccae2881ed2a6d55c03c811717f46b1011fbdc3a2d",
+    "configs/tools.json": "cd12eddb9392fa9d9babb07b7cef9773f780478b399fcc82cc62bea03455ed01"
+  },
+  "run_commands": {
+    "export": "bash scripts/export_grpo.sh outputs/models/grpo-resume-110-to-400/global_step_300/actor outputs/models/grpo-step300-merged",
+    "serve": "VLLM_USE_FLASHINFER_SAMPLER=0 bash scripts/serve_model.sh outputs/models/grpo-step300-merged",
+    "regression": "scripts/evaluate_shop_benchmark.py --benchmark outputs/regression/tasks.jsonl --output outputs/regression/grpo-step300/trajectories.jsonl --summary outputs/regression/grpo-step300/summary.json",
+    "evaluation": "bash scripts/evaluate.sh m6-2-grpo-step300"
+  },
+  "results": {
+    "regression_summary_sha256": "a458ebd394d71880360c5dda7a32f5cdedc2c2b574a27ca0e72095aad174aea8",
+    "evaluation_summary_sha256": "ccacabeb1e3840999b0f059ed57b7cad41445195809b2ec57057ff02aa5115d9",
+    "evaluation_trajectories_sha256": "67708121dc6776289dc198d5c6ca55fd1066361f1680cffc6570a1a4aefb8855",
+    "expected_tasks": 200,
+    "completed_tasks": 200,
+    "strict_successes": 121,
+    "strict_success_rate": 0.605
+  },
+  "gaps": [],
+  "exported_model_location": "server:./outputs/models/grpo-step300-merged",
+  "local_copy_completed": false,
+  "local_copy_note": "The model export remains on the GPU server. Copying it over SSH was stopped after measured throughput fell below 0.1 MB/s. Evaluation and regression artifacts are local."
+}

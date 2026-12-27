@@ -1,0 +1,22 @@
+{
+  "command": [
+    "./.venv/bin/python",
+    "-m",
+    "verl.trainer.main_ppo",
+    "--config-path=./configs",
+    "--config-name=grpo",
+    "trainer.logger=[console]",
+    "trainer.experiment_name=shopping-agent-grpo-m5-5-retry2",
+    "actor_rollout_ref.rollout.gpu_memory_utilization=0.30",
+    "actor_rollout_ref.rollout.max_num_seqs=4",
+    "actor_rollout_ref.actor.calculate_entropy=false",
+    "actor_rollout_ref.model.enable_activation_offload=false"
+  ],
+  "model": "./outputs/models/sft-curriculum/stage-c/merged",
+  "train_data": "./data/grpo/train.parquet",
+  "val_data": "./data/grpo/validation.parquet",
+  "env_url": "http://127.0.0.1:5700",
+  "output": "./outputs/models/grpo-m5-5-retry2",
+  "logger": "console",
+  "config": "./configs/grpo.yaml"
+}
