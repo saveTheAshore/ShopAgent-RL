@@ -1,0 +1,89 @@
+{
+  "expected_tasks": 10,
+  "completed_tasks": 10,
+  "missing_tasks": [],
+  "done_tasks": 1,
+  "done_rate": 0.1,
+  "strict_successes": 0,
+  "strict_success_task_ids": [],
+  "strict_success_rate": 0.0,
+  "reward_contract": "shopsimulator-reward-v3",
+  "reward_version_counts": {
+    "shopsimulator-reward-v3": 1,
+    "unknown": 9
+  },
+  "reward_type_counts": {
+    "repeat_loop": 1,
+    "unknown": 9
+  },
+  "reward_type_rates": {
+    "gold_purchase": 0.0,
+    "valid_alternative_purchase": 0.0,
+    "partial_alternative_purchase": 0.0,
+    "wrong_purchase": 0.0,
+    "graceful_stop": 0.0,
+    "early_abstain": 0.0,
+    "repeat_loop": 0.1,
+    "max_steps": 0.0,
+    "reward_unverifiable": 0.0
+  },
+  "purchase_successes": 0,
+  "purchase_success_rate": 0.0,
+  "gold_purchases": 0,
+  "gold_purchase_rate": 0.0,
+  "reward_valid_tasks": 1,
+  "reward_valid_rate": 0.1,
+  "total_final_reward": -0.65,
+  "mean_final_reward": -0.065,
+  "mean_terminal_utility": -0.065,
+  "mean_weighted_score": 0.0,
+  "average_steps": 4.5,
+  "status_counts": {
+    "done": 1,
+    "invalid_action_limit": 9
+  },
+  "guard_reason_counts": {
+    "click_not_in_previous_observation": 36
+  },
+  "context_projection": {
+    "projected_tool_observations": 45,
+    "truncated_tool_observations": 13,
+    "raw_tokens": 35535,
+    "visible_tokens": 28179,
+    "critical_footer_failures": 0,
+    "visible_asin_count": 260,
+    "visible_button_count": 510,
+    "guard_rejections": 36,
+    "guard_rejections_after_truncation": 3,
+    "action_attempts_after_truncation": 15,
+    "guard_rejection_rate_after_truncation": 0.2,
+    "context_overflow_tasks": 0,
+    "max_context_input_tokens": 8572,
+    "success_by_truncation_bucket": {
+      "none": {
+        "tasks": 0,
+        "strict_successes": 0
+      },
+      "any": {
+        "tasks": 10,
+        "strict_successes": 0
+      }
+    }
+  },
+  "protocol": {
+    "benchmark": "outputs/regression/tasks.jsonl",
+    "model": "shopping-agent",
+    "reward_contract": "shopsimulator-reward-v3",
+    "max_steps": 35,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "context_window": 24576,
+    "context_safety_margin": 512,
+    "context_compaction": false,
+    "observation_token_budget": 1536,
+    "observation_detail_token_budget": 4096,
+    "observation_generic_token_budget": 768,
+    "observation_search_top_k": 20
+  }
+}

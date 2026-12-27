@@ -1,0 +1,10 @@
+{
+  "operation": "peft_merge_and_unload",
+  "source": {
+    "base_model": "Qwen/Qwen3.5-2B",
+    "adapter": "./outputs/models/sft-curriculum/stage-a/adapter",
+    "model_type": "qwen3_5"
+  },
+  "output": "./outputs/models/sft-curriculum/stage-a/merged",
+  "next_step": "load this standalone checkpoint as GRPO base and attach a new LoRA adapter"
+}

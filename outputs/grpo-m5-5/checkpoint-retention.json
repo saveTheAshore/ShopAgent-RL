@@ -1,0 +1,11 @@
+{
+  "latest_checkpoint": 0,
+  "best_checkpoint": null,
+  "best_validation_mean_reward": null,
+  "recent_checkpoints": [],
+  "validation_mean_reward_by_step": {},
+  "retained_checkpoints": [],
+  "would_remove": [],
+  "waiting": "Waiting for the newest complete checkpoint and its validation result.",
+  "free_gib": 81.24
+}

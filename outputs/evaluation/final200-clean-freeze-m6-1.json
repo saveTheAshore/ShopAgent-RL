@@ -1,0 +1,153 @@
+{
+  "schema_version": "shopping-final200-freeze-v1",
+  "task": "M6-1",
+  "generated_at_utc": "2026-12-26T03:32:40.267560+00:00",
+  "models": {
+    "base": {
+      "source": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "files_sha256": {
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/model.safetensors-00001-of-00001.safetensors": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/model.safetensors.index.json": "aca8afed9da75b0f050b408d270766fd77627f1af401e240f61c3b47d0db02f9",
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      }
+    },
+    "sft": {
+      "version": "Pure V4 curriculum stage C merged",
+      "path": "outputs/models/sft-curriculum/stage-c/merged",
+      "base_model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "files_sha256": {
+        "outputs/models/sft-curriculum/stage-c/merged/config.json": "d2aa2ba0ce0fbabc0900f6e70ecf9b90577581a8812f3dac94566aabea5f929f",
+        "outputs/models/sft-curriculum/stage-c/merged/model.safetensors": "eb8841e984a68a421670ac24b6242f9c4f0059722e869d6d01db4cdb0e7cec36",
+        "outputs/models/sft-curriculum/stage-c/merged/tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+        "outputs/models/sft-curriculum/stage-c/merged/tokenizer_config.json": "7488550a894dcf741616126e322ea31d66cf9457b59ec5825f4c7efdced421f8",
+        "outputs/models/sft-curriculum/stage-c/merged/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+        "outputs/models/sft-curriculum/stage-c/merged/processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+        "outputs/models/sft-curriculum/stage-c/merged/generation_config.json": "4775156af5f3183b603703a43c3506de9a079e63497871e0886c196de5a484b9"
+      }
+    },
+    "grpo": {
+      "version": "M5-5 retry2 global_step_500 actor export",
+      "checkpoint": "outputs/models/grpo-m5-5-retry2/global_step_500/actor",
+      "path": "outputs/models/grpo-m5-5-retry2-merged",
+      "base_model": "outputs/models/sft-curriculum/stage-c/merged",
+      "parameterization": "base weights plus LoRA adapter",
+      "lora_adapter_path": "outputs/models/grpo-m5-5-retry2-merged/lora_adapter",
+      "files_sha256": {
+        "outputs/models/grpo-m5-5-retry2-merged/config.json": "5a8a6a238436b1ccdf2d2a92defd7eb7376986b2e6faa2ebbeb7c51da645693d",
+        "outputs/models/grpo-m5-5-retry2-merged/model.safetensors": "eb8841e984a68a421670ac24b6242f9c4f0059722e869d6d01db4cdb0e7cec36",
+        "outputs/models/grpo-m5-5-retry2-merged/tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+        "outputs/models/grpo-m5-5-retry2-merged/tokenizer_config.json": "792fa3f0cb88b111e54ef3134c873531008c4df471d108da17903426e308aa7b",
+        "outputs/models/grpo-m5-5-retry2-merged/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+        "outputs/models/grpo-m5-5-retry2-merged/processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+        "outputs/models/grpo-m5-5-retry2-merged/generation_config.json": "4775156af5f3183b603703a43c3506de9a079e63497871e0886c196de5a484b9",
+        "outputs/models/grpo-m5-5-retry2-merged/lora_adapter/adapter_config.json": "0ff0e1f6177973e803c3e42075bdc91d3b508acbb526986487787ae253fcb3a5",
+        "outputs/models/grpo-m5-5-retry2-merged/lora_adapter/adapter_model.safetensors": "1bd7be41abd48887f729a7fa34ab93d3b0a8c29eedc91918f5cb0b0331d07b62"
+      },
+      "provenance_note": "The exported policy uses the SFT base tensor plus the separately hashed LoRA adapter."
+    }
+  },
+  "data": {
+    "evaluation": {
+      "path": "data/evaluation/tasks.jsonl",
+      "tasks": 200,
+      "sha256": "d99112a20ef47534c27a32e4b38229bf048dcc6b06fef2e3e919aac3093662f5",
+      "training_overlap": 0
+    },
+    "sft": {
+      "data/sft_pure_v4/all.jsonl": "7b70db7174daf7660209800441c06b2502d602969881b524ff0d2a3be5fb981e",
+      "data/sft_pure_v4/difficulty_labels.jsonl": "50da1b9014e876848d5b5b8dcbf221ef8e981f1d32de28ded6b9492fcc70b894",
+      "data/sft_curriculum/manifest.json": "d17d2a6f66eb314d59d8e63edef208b6018ce348718f24d85d1a566c96695f7a"
+    },
+    "grpo": {
+      "data/grpo/train.parquet": "98bb1799a42916b6ca2a1a2618f11cfec60f428e99e6ada448a78361768206e5",
+      "data/grpo/validation.parquet": "8c9fbdd22bf6d191d1da6bcca9c1612e170bb928483c4ce0c8d0934f9ba69317"
+    },
+    "overlap_check": {
+      "evaluation_task_ids": 200,
+      "sft_task_ids": 1192,
+      "sft_evaluation_overlap": 0,
+      "grpo_train_task_ids": 1000,
+      "grpo_train_evaluation_overlap": 0,
+      "grpo_validation_task_ids": 50,
+      "grpo_validation_evaluation_overlap": 0
+    }
+  },
+  "environment": {
+    "manifest_path": "data/environment.json",
+    "manifest_sha256": "433a0575b5d5855b76003af86dd0d693a417e22c21557dd6bdd8b5cc216d15f6",
+    "environment_version": "shopsimulator-environment-v2.1",
+    "reward_version": "shopsimulator-reward-v3",
+    "observation_version": "shopping-observation-v2",
+    "tool_version": "shopping-tools-v2",
+    "product_data_sha256": "57b10950a0064d16c81535a1d764a75879a508d250dde8a2a1787c5e6045559f",
+    "shopsimulator_commit": "9ecba272963960ab4a10e1a781bd05cd7634ce20",
+    "runtime_files_sha256": {
+      "environments/ShopSimulator/shop_env/web_agent_site/engine/observation.py": "adabdf0109b8a0f592148c098e44065913ce6c699230047239d8809f412bf998",
+      "environments/ShopSimulator/shop_env/shop_env/pack_api.py": "d491f2620c60c115547f330a2e0c131b2796779b718d02cb5318b1bedfe5aadc",
+      "environments/ShopSimulator/shop_env/web_agent_site/engine/reward.py": "ea692a5bd91c95dc086925372667e74328c0f86b3d6f1c67df3c59883df8990e",
+      "environments/ShopSimulator/shop_env/shop_env/slot_lease_pool.py": "5be40275eebbed6735196a1dea4581ce707558e247d23d0de4d98907772a0420",
+      "environments/ShopSimulator/shop_env/web_agent_site/envs/web_agent_text_env.py": "d6db15f282849847a364d8d36af0eed113c1c97184a1ded98eb1fd29dab577d1"
+    }
+  },
+  "inference_protocol": {
+    "benchmark": "data/evaluation/tasks.jsonl",
+    "rollouts_per_task": 1,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_environment_steps": 35,
+    "max_tokens_per_turn": 512,
+    "context_window": 24576,
+    "context_safety_margin": 512,
+    "context_compaction": false,
+    "observation_token_budget": 1536,
+    "observation_detail_token_budget": 4096,
+    "observation_generic_token_budget": 768,
+    "observation_search_top_k": 20,
+    "served_model_name": "shopping-agent",
+    "vllm_version": "0.25.1",
+    "tool_call_parser": "qwen3_coder",
+    "max_model_len": 24576,
+    "grpo_lora": {
+      "enabled": true,
+      "module_name": "shopping-agent",
+      "adapter_path": "outputs/models/grpo-m5-5-retry2-merged/lora_adapter",
+      "vllm_flags": [
+        "--enable-lora",
+        "--lora-modules",
+        "shopping-agent=outputs/models/grpo-m5-5-retry2-merged/lora_adapter"
+      ]
+    }
+  },
+  "source_files_sha256": {
+    "scripts/evaluate_shop_benchmark.py": "94af530e120debb0b164a145b594d204eada5312269085e40b035e2cf60908cf",
+    "scripts/serve_model.sh": "23150e03b638292e1ceca09aae7427939f4bc65942b22681ac207f649fd8db58",
+    "configs/grpo.yaml": "924f59eee4d46413f7eb677e5f1cde57f105bd9cf3db1ccd10d5d71a0bd1d419",
+    "configs/agent_loop.yaml": "64e31ca42a06cfd3b40f19ccae2881ed2a6d55c03c811717f46b1011fbdc3a2d",
+    "configs/tools.json": "cd12eddb9392fa9d9babb07b7cef9773f780478b399fcc82cc62bea03455ed01"
+  },
+  "verification": {
+    "evaluation_hash_matches_metadata": true,
+    "evaluation_task_count_matches_metadata": true,
+    "environment_runtime_hashes_match_manifest": true,
+    "grpo_export_log": "outputs/models/grpo-m5-5-retry2/export-500.log",
+    "grpo_exit_code": 0,
+    "full_200_task_evaluation_started": false,
+    "sft_and_grpo_training_overlap_with_evaluation": 0,
+    "sft_evaluation_overlap": 0,
+    "grpo_train_evaluation_overlap": 0,
+    "grpo_validation_evaluation_overlap": 0
+  },
+  "status": "frozen",
+  "repository_revision": {
+    "git_metadata_available": false,
+    "source_file_hashes_recorded": true
+  },
+  "strict_success_definition": "complete gold_purchase terminal result with reward_valid=true"
+}

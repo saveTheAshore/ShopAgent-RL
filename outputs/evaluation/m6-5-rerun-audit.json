@@ -1,0 +1,532 @@
+{
+  "schema_version": "shopping-m6-5-rerun-audit-v1",
+  "task": "M6-5",
+  "status": "replay_ready",
+  "generated_at_utc": "2026-12-26T05:12:05.322080+00:00",
+  "freeze_manifest": {
+    "path": "outputs/evaluation/final200-clean-freeze-m6-1.json",
+    "sha256": "9a77124dbc6e429d301c4d4fa4fd0b83bd522a2e3f53c2667058b426c4b2817d"
+  },
+  "git_metadata_available": false,
+  "source_inventory": {
+    "configs/agent_loop.yaml": {
+      "sha256": "64e31ca42a06cfd3b40f19ccae2881ed2a6d55c03c811717f46b1011fbdc3a2d",
+      "bytes": 964
+    },
+    "configs/experiments.json": {
+      "sha256": "82e18aca5be64848b3e826c28f120bc76f7eb100c8f89ee07b539240f7eb0e7e",
+      "bytes": 1667
+    },
+    "configs/grpo.yaml": {
+      "sha256": "924f59eee4d46413f7eb677e5f1cde57f105bd9cf3db1ccd10d5d71a0bd1d419",
+      "bytes": 3369
+    },
+    "configs/tools.json": {
+      "sha256": "cd12eddb9392fa9d9babb07b7cef9773f780478b399fcc82cc62bea03455ed01",
+      "bytes": 7984
+    },
+    "environments/ShopSimulator/shop_env/shop_env/pack_api.py": {
+      "sha256": "d491f2620c60c115547f330a2e0c131b2796779b718d02cb5318b1bedfe5aadc",
+      "bytes": 5389
+    },
+    "environments/ShopSimulator/shop_env/shop_env/request_api.py": {
+      "sha256": "22c38e45dcb3f455e8db64a09397281b0b9c81157bb828ed9628d665b5900c99",
+      "bytes": 2382
+    },
+    "environments/ShopSimulator/shop_env/shop_env/shop_agent.py": {
+      "sha256": "fb1f8ca88373c30c3290671be53b1e90f2e0983ee47d4b8fe9263269dba51d9a",
+      "bytes": 5972
+    },
+    "environments/ShopSimulator/shop_env/shop_env/slot_lease_pool.py": {
+      "sha256": "5be40275eebbed6735196a1dea4581ce707558e247d23d0de4d98907772a0420",
+      "bytes": 1225
+    },
+    "environments/ShopSimulator/shop_env/start.sh": {
+      "sha256": "867655a85cede2462ab8993eb675be2e451ff4b1c8414d6c080bef033c378407",
+      "bytes": 746
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/app.py": {
+      "sha256": "094813626d239755b7595f2be2f666e292f1d1732cc290b4c0176936a8212d95",
+      "bytes": 8671
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/comparators.py": {
+      "sha256": "e80e4c40ab95244ac19822de967f14aa9fa06fe054269cc788b5486b56c1fdfc",
+      "bytes": 13049
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/config.py": {
+      "sha256": "f324078654a718ac3bf40135bda715672d91ce69e6e81c3cd3946029162b7644",
+      "bytes": 3955
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/constraints.py": {
+      "sha256": "b4155708dd7006ae4afe42c535ee4d2abe138585fa79ce4631faa03370dc0ae5",
+      "bytes": 5527
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/engine.py": {
+      "sha256": "130e0261c5c589ac133f1562f6d718736cda44abe54e2151867f5b17f136a086",
+      "bytes": 11976
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/goal.py": {
+      "sha256": "e691221ca54d500d08eb663295751e511cc0ba6abea416dca680db41e4d80352",
+      "bytes": 9579
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/normalize.py": {
+      "sha256": "629127a57aa978707f34006b6f242fff156d8537e489bf89b06b7c7a47395db3",
+      "bytes": 3849
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/observation.py": {
+      "sha256": "adabdf0109b8a0f592148c098e44065913ce6c699230047239d8809f412bf998",
+      "bytes": 4215
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/product_id.py": {
+      "sha256": "724da59fee78d09a54d6175533bfbf519caaecf1e94b282b2739057a3975dd4e",
+      "bytes": 290
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/reward.py": {
+      "sha256": "ea692a5bd91c95dc086925372667e74328c0f86b3d6f1c67df3c59883df8990e",
+      "bytes": 15533
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/reward_features.py": {
+      "sha256": "3f416bf5d32ce2cd57dd10b0ab0939a5869c96ca67dab17ad3ba243584373c30",
+      "bytes": 6947
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/search.py": {
+      "sha256": "05ed68cb09e2f3640a6504d2b0265408149c02f7b9c191c1d138635a2e7e1f6e",
+      "bytes": 10070
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/termination.py": {
+      "sha256": "c46e87e0325d486c18bac740e4c829ac7df883c355cc7b881bf2b315f45c7647",
+      "bytes": 8080
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/engine/variant_price.py": {
+      "sha256": "077e5707f0a5f212923af562e212258a4a598891b7648aec236082338913a364",
+      "bytes": 13581
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/envs/__init__.py": {
+      "sha256": "d8c6d31d3b31e5d55ea332cb1451a4be7fac59f89bc3c5b9522d75627d0dc0b6",
+      "bytes": 543
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/envs/web_agent_site_env.py": {
+      "sha256": "999bb76ec291565d7a6c876e3c97c864b4d45784e0a508f1c56b27ff141ceb1a",
+      "bytes": 7788
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/envs/web_agent_text_env.py": {
+      "sha256": "d6db15f282849847a364d8d36af0eed113c1c97184a1ded98eb1fd29dab577d1",
+      "bytes": 43990
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/static/style.css": {
+      "sha256": "b78f672b1b2d3c6d1ca03e5450fc54266c4d542f684f26c0bdf0d540d09d1513",
+      "bytes": 3556
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/templates/attributes_page.html": {
+      "sha256": "ca6ee6144bfd05480b4cd1366c3cae244cc3a4de5ed407db11b7b3175bf970bc",
+      "bytes": 2572
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/templates/description_page.html": {
+      "sha256": "2c90e9444b3380857a8c409ce2b37cbf6790ddedbb6dbb140d644ca8828b223d",
+      "bytes": 1751
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/templates/done_page.html": {
+      "sha256": "e2b280f07b5b0f9d9fe43b7387cacc0c246dea4c9fedb15b0082d3ff12053bdf",
+      "bytes": 2742
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/templates/features_page.html": {
+      "sha256": "770277dd979b4e44b6a5a1cdc0a2d255db1c3ab2a2e4c350beaacad87c3cc356",
+      "bytes": 1894
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/templates/item_page.html": {
+      "sha256": "312e8371c139a54e541ff548b449942a0ff627004e4b2ee329283a5cb28c5eea",
+      "bytes": 6259
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/templates/results_page.html": {
+      "sha256": "6853f291a2dd3f071c513ab95c09ca4f550bb910845f43f7044dddaa4d0c5a52",
+      "bytes": 4430
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/templates/review_page.html": {
+      "sha256": "1b51c2ce5325c9973613b61639be296d72cf69267603c98083c913ea8f34dc7e",
+      "bytes": 2512
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/templates/search_page.html": {
+      "sha256": "71efbe52bc6dadff2449163340d7629a8daa4629267a834e5d0496971fa9e454",
+      "bytes": 1454
+    },
+    "environments/ShopSimulator/shop_env/web_agent_site/utils.py": {
+      "sha256": "7f0bb9ca2bd4710afa13d290b786ac041aee7dadd6c055360dab9620521074f4",
+      "bytes": 1335
+    },
+    "pyproject.toml": {
+      "sha256": "8b9651716f091a0451119b0e393073920993055d4ba1632e2245b40db2a59f06",
+      "bytes": 1454
+    },
+    "scripts/__init__.py": {
+      "sha256": "5342f79b8d014d26bf50c5d92fc0a15d2ce3dc41207cb5cd1367d4980190b4ac",
+      "bytes": 57
+    },
+    "scripts/apply_verl_dynamic_sampling_patch.py": {
+      "sha256": "c35e2ffa845e1f79e789c611cd0d9567a67e084d9b4c254301f6de803285f93f",
+      "bytes": 6740
+    },
+    "scripts/baseline.sh": {
+      "sha256": "27486b89ccd4f656f1050ecb4dc1976bb47dbf7cb2d75e52860e29cb6236c071",
+      "bytes": 137
+    },
+    "scripts/build_comparison_report.py": {
+      "sha256": "8ab54e077347d0d1cb3f3044b800749a25e54735b16462f712f6bee593c812b8",
+      "bytes": 25232
+    },
+    "scripts/build_eval_report.py": {
+      "sha256": "9fa6974ae50524ea1e783d7e35fe7065520b8dcdf33eb55b5ff7a1d325957a2b",
+      "bytes": 162
+    },
+    "scripts/build_glm_report.py": {
+      "sha256": "6524cb7fb9567feea4f6265d1aeb0e394ab793daa867e71986c16ed4d16015e2",
+      "bytes": 23489
+    },
+    "scripts/check_grpo_runtime.py": {
+      "sha256": "07fd66540403abec0b9a517b6f99f18c49970942e0565244bdb9570fd6a74a76",
+      "bytes": 20517
+    },
+    "scripts/collect_sft_data.py": {
+      "sha256": "6b8a134053d2401c3d86b7f0c017f9ca891630c2992bcf03be2fdd236fece1d5",
+      "bytes": 12123
+    },
+    "scripts/evaluate.sh": {
+      "sha256": "8dd4e163ec80e0a139eb0e1e2764ab70b9847698ad439ec02aa91bc630df5b9e",
+      "bytes": 829
+    },
+    "scripts/evaluate_shop_benchmark.py": {
+      "sha256": "94af530e120debb0b164a145b594d204eada5312269085e40b035e2cf60908cf",
+      "bytes": 5126
+    },
+    "scripts/export_grpo.sh": {
+      "sha256": "b4f55d46f4787c1dff765791f4e8a2245eb12d03123d3fac95d7fc0a8be50dba",
+      "bytes": 410
+    },
+    "scripts/grpo.sh": {
+      "sha256": "279327f20fb7dfcc36fd6e24404859f7e4573c229f51a4b80f2bc48a15f572ba",
+      "bytes": 163
+    },
+    "scripts/label_sft_difficulty.py": {
+      "sha256": "4b1681443e1afce88d94cdacb4d9586f34ff841bbba1c748174ec28966ef8a8a",
+      "bytes": 8987
+    },
+    "scripts/merge_lora_adapter.py": {
+      "sha256": "e45662ff2f3679f10ceff6bcba938eafa3293024492d2ee1eba87134c5b2a580",
+      "bytes": 3197
+    },
+    "scripts/merge_sft_pure_v4.py": {
+      "sha256": "c52df571436d81ffede2fab635362ae57c77e3a34e887ba631d24bcd0a1b0aaa",
+      "bytes": 8570
+    },
+    "scripts/prepare_sft_curriculum.py": {
+      "sha256": "fcd6d30c4876af649b3376fa521005cf5578828a785d596f89ce08518e5287b3",
+      "bytes": 10261
+    },
+    "scripts/report.sh": {
+      "sha256": "d2ca1153e72d387821edb89026cd2b286d9eeb9d5351fb325e4255abc6443714",
+      "bytes": 309
+    },
+    "scripts/report_all.sh": {
+      "sha256": "00343db5b4cf96d650e95779a51827214088e35eb9d379cc493294a4203da0b6",
+      "bytes": 483
+    },
+    "scripts/run_experiment.py": {
+      "sha256": "897b45717e8c7741f08a7e326e9cf3a4f92d23370666ff68ce2cf56f672deed0",
+      "bytes": 9952
+    },
+    "scripts/run_sft_curriculum.py": {
+      "sha256": "7215686c5322384cd6f8c0bb0a0ea4c8b978ae9a14bb5b960b19e8321cdb5d6c",
+      "bytes": 5830
+    },
+    "scripts/serve_model.sh": {
+      "sha256": "23150e03b638292e1ceca09aae7427939f4bc65942b22681ac207f649fd8db58",
+      "bytes": 533
+    },
+    "scripts/setup.sh": {
+      "sha256": "d1a6b14e5fc492d92018d7ef06eb562bbfb865bbca70367fb67630504d439cf6",
+      "bytes": 2139
+    },
+    "scripts/sft.sh": {
+      "sha256": "d4c0896a5efab0724f0903df3e7b12a20c2491dc37157739b6b6b85dc895a44f",
+      "bytes": 701
+    },
+    "scripts/sft_curriculum.sh": {
+      "sha256": "0e501e2542292c015e2accbabda76de677d692f1e5ce99f7ad4d1e55f888bdb9",
+      "bytes": 386
+    },
+    "scripts/smoke_shop_env.py": {
+      "sha256": "ad087f4c62fd0e2f16424e6ce1c38347a9e1d814b093ea63d6bca990a4af8733",
+      "bytes": 1767
+    },
+    "scripts/start_environment.sh": {
+      "sha256": "5a333c35a02ae45acc8331c0b45a011eb40554582cb871a5e8563303aed7c0ca",
+      "bytes": 371
+    },
+    "scripts/train_grpo.py": {
+      "sha256": "50751e6c5a5c2475bd3f313a059c8eb0ed90530b207791d584755070eb1a29f7",
+      "bytes": 5939
+    },
+    "scripts/train_lora_sft.py": {
+      "sha256": "81dac7ec910ecd9c73af0d0e5e68cbd91d65c18c6261d7f84719a29789c6bb56",
+      "bytes": 23511
+    },
+    "src/shopping_grpo/__init__.py": {
+      "sha256": "37f14648dd5be714e34bcc276df0af69cf7f09a6e2169ce7093afa8a908f1cec",
+      "bytes": 170
+    },
+    "src/shopping_grpo/cli.py": {
+      "sha256": "9763cc4f4e434f425fb0c65c9b4cb1040405bf1245c4bc16d924bc2346259912",
+      "bytes": 3632
+    },
+    "src/shopping_grpo/collection/__init__.py": {
+      "sha256": "0739ca5b2df3b09a259ebebf11b4ba0225c09642e77cad651a29238872a15f67",
+      "bytes": 294
+    },
+    "src/shopping_grpo/collection/sft.py": {
+      "sha256": "b0a43b28377374ebb203067581b69e4bb1e5b59da3c381c302face037261d748",
+      "bytes": 12717
+    },
+    "src/shopping_grpo/environment/__init__.py": {
+      "sha256": "7136de0ac0b5da603d0348b1a6c15f2b3778466c330fd45f06cbb7b7f857546c",
+      "bytes": 70
+    },
+    "src/shopping_grpo/environment/actions.py": {
+      "sha256": "4214855d986422ee54d04cadfbbca11377c85858cbbae44f85697ea51c998e51",
+      "bytes": 5018
+    },
+    "src/shopping_grpo/environment/client.py": {
+      "sha256": "297be3681f36a1b1b8212b3a528280e453bda1260ee5e7b9323ca8d9c33bb25a",
+      "bytes": 4664
+    },
+    "src/shopping_grpo/environment/context.py": {
+      "sha256": "266717ec2d260c5d7062e36d22278defcdba53e2f3636564423887182ce1c651",
+      "bytes": 10866
+    },
+    "src/shopping_grpo/environment/manifest.py": {
+      "sha256": "b4b4ded28dc176db17f4cec5e184ca54a5a08b4f2d902822f08ffe936f16d51f",
+      "bytes": 3459
+    },
+    "src/shopping_grpo/environment/observation.py": {
+      "sha256": "8b46e970483a51e5e564077fc2d6ae73b75175915c0ac78345a2cd4accff709a",
+      "bytes": 5908
+    },
+    "src/shopping_grpo/environment/product_id.py": {
+      "sha256": "d0efdd7ed99c4548040bba600ef350fc01e03676aef02f2f3040a3fc478d482b",
+      "bytes": 422
+    },
+    "src/shopping_grpo/environment/projection.py": {
+      "sha256": "b493b30aeca4a3791d8bf8c893a6769633eec1a66bb5ceaf9b222b3487fd8258",
+      "bytes": 15134
+    },
+    "src/shopping_grpo/environment/tools.py": {
+      "sha256": "065bb6ba6cb68e155398890276f12602a2976e0266d3d74f39d42ba3b10c548a",
+      "bytes": 4818
+    },
+    "src/shopping_grpo/evaluation/__init__.py": {
+      "sha256": "d550620cd7661a2d5e68119fca10527f78a5fe127c7c97ec82b10cfbd31c0f47",
+      "bytes": 391
+    },
+    "src/shopping_grpo/evaluation/artifacts.py": {
+      "sha256": "a116699b9fcb51ab923d0bf23ad74e1c48ce17c733b6afdcd9cf0d637bf05866",
+      "bytes": 5498
+    },
+    "src/shopping_grpo/evaluation/blind_guard.py": {
+      "sha256": "63992d2b3688dea1d035f69039763365f5231ad094fce624077a152c2292c032",
+      "bytes": 6245
+    },
+    "src/shopping_grpo/evaluation/comparison.py": {
+      "sha256": "09f6f6792ea880ebc690983e091c8e33f2d7f55c61278b7cc12e1efa57e92ad4",
+      "bytes": 8155
+    },
+    "src/shopping_grpo/evaluation/contracts.py": {
+      "sha256": "82f42241141ff2c824567eeb72676a0c65f94193e46431ebbdedfdc60b88758e",
+      "bytes": 15390
+    },
+    "src/shopping_grpo/evaluation/manifest.py": {
+      "sha256": "c71e74e082b75d4ed4e274e23ae318ec04a674839d2b76429da7facfa846a6de",
+      "bytes": 3246
+    },
+    "src/shopping_grpo/evaluation/metrics.py": {
+      "sha256": "c71f30a8ce38b4a42dfdfea4e22870e999618a4a94aec9f889218574d2a4472f",
+      "bytes": 14127
+    },
+    "src/shopping_grpo/evaluation/model_client.py": {
+      "sha256": "730603ca23c2a0359ca26e5c533d84f70f23403f9eaf0e0ae3ff2bcc6bd36c97",
+      "bytes": 8739
+    },
+    "src/shopping_grpo/evaluation/prompts.py": {
+      "sha256": "f517bccc87d6ae84582f42e29d91295ebef45afe4530068a88a2fe1d005d1521",
+      "bytes": 10061
+    },
+    "src/shopping_grpo/evaluation/results.py": {
+      "sha256": "f450da5063998646e4bd5d734a35a0c5a065c1d34313f681bad10a6fa7d296b6",
+      "bytes": 16145
+    },
+    "src/shopping_grpo/evaluation/rollout.py": {
+      "sha256": "9ec6493d80cf901bd66e2220efd39b7f90561f3f79302457ba460cd1fdf75bb6",
+      "bytes": 30605
+    },
+    "src/shopping_grpo/evaluation/rubric.py": {
+      "sha256": "e6e760fad4c507ca8c73a417997908d794a5ba32da0c83533fee0ceadbfe6c9d",
+      "bytes": 21943
+    },
+    "src/shopping_grpo/evaluation/summary.py": {
+      "sha256": "0ede17e1240b7d60f8e031d87ed3afe7570b33957bb43a8746355f9536ff3108",
+      "bytes": 9027
+    },
+    "src/shopping_grpo/evaluation/task_facts.py": {
+      "sha256": "4ba742ceb29bc2043c97c22abb4482a64ecc01de9778bebaddbe3a0f3ca27631",
+      "bytes": 1825
+    },
+    "src/shopping_grpo/evaluation/trajectory.py": {
+      "sha256": "e27fb5c9bbecb45010ee617f991d675614c0e294329b17cf5b1f4d3e030a20ed",
+      "bytes": 11642
+    },
+    "src/shopping_grpo/resources/__init__.py": {
+      "sha256": "69f1f3fa1caa7f9942bbe80632dd6f12f49bfa4dca35a76b30aad3852c40be15",
+      "bytes": 77
+    },
+    "src/shopping_grpo/resources/blind_final_task_ids.json": {
+      "sha256": "eec8d5b93984219957aad1bb624f8a066ddd8d3a7c8a28226dbafb3c9a2f555d",
+      "bytes": 1452
+    },
+    "src/shopping_grpo/resources/blind_guard.json": {
+      "sha256": "9ea8525c47ce155b3f01ff0477496e08b20157a9fe0d1aabd8536fce321607f2",
+      "bytes": 711
+    },
+    "src/shopping_grpo/smoke.py": {
+      "sha256": "b5ced03a77ed8486c1f192d1f4bfa3851e86a19b057cf2433f84baf719a6c05a",
+      "bytes": 6540
+    },
+    "src/shopping_grpo/training/__init__.py": {
+      "sha256": "be38e9a4f4c0b7d92e9ef67104c8b1c331b7367fd0b04df4376841a9367a1218",
+      "bytes": 40
+    },
+    "src/shopping_grpo/training/grpo/__init__.py": {
+      "sha256": "6f3fe6213b31b93f4e75ba56dc19d0522e4d0a9343be261b8a3df50436264055",
+      "bytes": 58
+    },
+    "src/shopping_grpo/training/grpo/adapter/__init__.py": {
+      "sha256": "eba780196691e62551f16c2b6225738716e1a7c416640c2bd7197343902676db",
+      "bytes": 138
+    },
+    "src/shopping_grpo/training/grpo/adapter/agent_loop.py": {
+      "sha256": "04c931236537a45b3a92425a145cc520508856ed52ffb4e7488dbbe17caf4ebb",
+      "bytes": 16680
+    },
+    "src/shopping_grpo/training/grpo/adapter/runtime.py": {
+      "sha256": "0ec15e259363a1e0d607c70da8ec0ff764b330c3cbfc8f35c40246f940298e81",
+      "bytes": 14930
+    },
+    "src/shopping_grpo/training/grpo/adapter/session.py": {
+      "sha256": "682927cadb0863cd6c70d6f96a1d423521295a9ac9820fa4d91723c06755fdb5",
+      "bytes": 5020
+    },
+    "src/shopping_grpo/training/grpo/adapter/tools.py": {
+      "sha256": "b8991989b63642334e93374e2af226b50618881f371bcf3f5ba5fbfd2f495858",
+      "bytes": 9412
+    },
+    "src/shopping_grpo/training/grpo/compat.py": {
+      "sha256": "ddfec72635bcd112507b87019a33f6d15eb148ee3ff4e20eb690375871df5a7c",
+      "bytes": 2732
+    },
+    "src/shopping_grpo/training/grpo/dynamic_sampling.py": {
+      "sha256": "0fb45bb9f6fa9bb5b57840dc070828b0e8f45778ae3f2e60840679fa10600862",
+      "bytes": 15844
+    },
+    "src/shopping_grpo/training/grpo/trace.py": {
+      "sha256": "f10be4166c3a1024edbd916f6985220cd9721f2df8e08ad571941127cdf3461c",
+      "bytes": 11348
+    },
+    "src/shopping_grpo/training/sft/__init__.py": {
+      "sha256": "e2cc4e14e613bec223785af86de73dac74b60dc413ead14bd0bc4f734edb67b0",
+      "bytes": 45
+    },
+    "src/shopping_grpo/training/sft/dataset.py": {
+      "sha256": "1ec109ef9079c35b328f016800f32fccaa3970939434ecc5177e3b8e8695827a",
+      "bytes": 8549
+    },
+    "uv.lock": {
+      "sha256": "8b27a78b8a4e40b4fe13665ab825517ae2bf67b2e63d5277ef4f81af44bf8bc3",
+      "bytes": 1588421
+    }
+  },
+  "source_inventory_count": 112,
+  "models_verified": true,
+  "training_data_verified": true,
+  "evaluation_protocols_verified": true,
+  "search_index_verified": true,
+  "runs": {
+    "base": {
+      "trajectories.jsonl": "281aaf7141e13eb194248104cd321ebb6de1516bd0f6532daae81283efd84feb",
+      "summary.json": "6fa77ca2b0bb51c7a7a1a1135eaf47bc8c7b97ce62da56126291557ed82ff0dd",
+      "report.html": "f24ccddcd7c7374d0265919bffcc758fe8a4aba13794ad05b819f39dbcd21395",
+      "evaluate.log": "45d86b80a61357276b780a2e38ecde4b8b2bfa4faafebfd8f8287ed104cce52b",
+      "vllm.log": "20a3f563857bfbd088465c943f34aee0c03f6a1302b6cfc60f31eb7750e14e73",
+      "run.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "sft": {
+      "trajectories.jsonl": "3e47a233172136a5d5bbdb4aed7f7a61bc28099fa50b2f99eebb2202cc09fa84",
+      "summary.json": "073ade6bc631c4e069d548c0e57d4f333b55e220be09bc10f19f64db13e38c67",
+      "report.html": "29098ca3b20c948a303356263abc3425f299c2df435a4face0271e2e1ff3766b",
+      "evaluate.log": "d401534dee2f6c2933e10fd530323fad33284e6320b581bbbc6b6f9bbb96d528",
+      "vllm.log": "630a77c1bed774b57582c802d78489a5dddc76bc45a88f9f53db99e56ba824c1",
+      "run.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "grpo": {
+      "trajectories.jsonl": "10fe1bffb8f86ca5810a120fe3af2f5437ce4687b08c6e651f06844bf3a391d0",
+      "summary.json": "f6517fd4e81e7a0d7e8defc6d2cf50b7bbe892ebfe7fca82207dd80b8011fdbf",
+      "report.html": "16ff34df167009ced90a2bb6c46bb415bd6ddd3bbfe2fa96f371efb32709b529",
+      "evaluate.log": "034bc7618e6d26c72244b159e565ab9c0fccb337fc981caec82d8764e137f766",
+      "vllm.log": "010322dda8f52bc2bae21b7f1de3703d5572606eccfec1f56b13f895bc3ccc79",
+      "run.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "shop_simulator_python": "Python 3.10.22",
+    "packages": {
+      "vllm": "0.25.1",
+      "torch": "2.11.0",
+      "transformers": "5.15.0.dev0",
+      "tokenizers": "0.22.2",
+      "flashinfer-python": "0.6.13",
+      "peft": "0.20.0",
+      "verl": "0.8.0"
+    },
+    "uv": "uv 0.13.5 (x86_64-unknown-linux-gnu)",
+    "uv_lock_vllm": "0.25.1",
+    "gpu": "NVIDIA GeForce RTX 5090, 595.71.05"
+  },
+  "replay_recipe": {
+    "environment_start": "bash scripts/start_environment.sh",
+    "base": {
+      "model_path": ".runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "serve": "export PATH=\"$PWD/.venv/bin:$PATH\" && .venv/bin/vllm serve .runtime/cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc --host 127.0.0.1 --served-model-name shopping-agent --port 8000 --max-model-len 24576 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.85",
+      "evaluate": "bash scripts/baseline.sh"
+    },
+    "sft": {
+      "model_path": "outputs/models/sft-curriculum/stage-c/merged",
+      "serve": "export PATH=\"$PWD/.venv/bin:$PATH\" && .venv/bin/vllm serve outputs/models/sft-curriculum/stage-c/merged --host 127.0.0.1 --served-model-name shopping-agent --port 8000 --max-model-len 24576 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.85",
+      "evaluate": "bash scripts/evaluate.sh m6-2-sft-stage-c"
+    },
+    "grpo": {
+      "model_path": "outputs/models/grpo-m5-5-retry2-merged",
+      "adapter_path": "outputs/models/grpo-m5-5-retry2-merged/lora_adapter",
+      "serve": "export PATH=\"$PWD/.venv/bin:$PATH\" && .venv/bin/vllm serve outputs/models/grpo-m5-5-retry2-merged --host 127.0.0.1 --served-model-name grpo-base --port 8000 --max-model-len 24576 --enable-auto-tool-choice --tool-call-parser qwen3_coder --gpu-memory-utilization 0.85 --enable-lora --max-lora-rank 16 --lora-modules shopping-agent=outputs/models/grpo-m5-5-retry2-merged/lora_adapter",
+      "evaluate": "bash scripts/evaluate.sh m6-2-grpo-step500"
+    }
+  },
+  "notes": [
+    "The server checkout has no .git metadata. Source inventory records hashes for the code, configs, launchers, and environment implementation.",
+    "The model server PATH must include .venv/bin so vLLM can locate the packaged ninja executable during FlashInfer warmup."
+  ],
+  "gaps": []
+}

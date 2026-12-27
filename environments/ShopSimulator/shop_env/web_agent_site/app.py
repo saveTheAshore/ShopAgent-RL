@@ -12,8 +12,6 @@ from flask import (
     url_for
 )
 
-from rich import print
-
 from web_agent_site.engine.engine import (
     load_products,
     init_search_engine,
@@ -21,9 +19,12 @@ from web_agent_site.engine.engine import (
     get_top_n_product_from_keywords,
     get_product_per_page,
     map_action_to_html,
-    END_BUTTON
+    normalize_query,
+    END_BUTTON,
+    PRODUCT_WINDOW,
 )
-from web_agent_site.engine.goal import get_reward, get_goals
+from web_agent_site.engine.goal import get_goals
+from web_agent_site.engine.reward import evaluate_purchase
 from web_agent_site.utils import (
     generate_mturk_code,
     setup_logger,
@@ -123,13 +124,16 @@ def search_results(session_id, keywords, page):
         attribute_to_asins,
     )
     products = get_product_per_page(top_n_products, page)
+    total = len(top_n_products)
     html = map_action_to_html(
         'search',
         session_id=session_id,
         products=products,
         keywords=keywords,
         page=page,
-        total=len(top_n_products),
+        total=total,
+        total_pages=max(1, (total + PRODUCT_WINDOW - 1) // PRODUCT_WINDOW),
+        normalized_query=normalize_query(' '.join(keywords)),
         instruction_text=instruction_text,
     )
     logger = logging.getLogger(session_id)
@@ -224,22 +228,14 @@ def done(session_id, asin, options):
     options = literal_eval(options)
     goal = user_sessions[session_id]['goal']
     purchased_product = product_item_dict[asin]
-    price = product_prices[asin]
-
-    # 打印完整的options内容
-    print('完整options内容:')
-    print(json.dumps(options, indent=2, ensure_ascii=False))
-
-    reward, reward_info = get_reward(
+    result = evaluate_purchase(
         purchased_product,
         goal,
-        price=price,
-        options=options,
-        verbose=True
+        selected_options=options,
     )
+    reward, reward_info = result.reward, result.to_dict()
     user_sessions[session_id]['done'] = True
     user_sessions[session_id]['reward'] = reward
-    print(user_sessions)
 
     logger = logging.getLogger(session_id)
     logger.info(json.dumps(dict(
@@ -249,7 +245,7 @@ def done(session_id, asin, options):
         content=dict(
             asin=asin,
             options=options,
-            price=price,
+            price=result.evidence['price_resolution']['price'],
         ),
         reward=reward,
         reward_info=reward_info,
