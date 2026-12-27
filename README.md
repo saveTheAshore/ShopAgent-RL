@@ -4,7 +4,7 @@
 
 **在同一组 200 道购物任务上，严格成功率从 Baseline 的 0.5% 提升到 SFT 的 62.0%，GRPO step 500 达到 64.5%。** 最大的改善出现在监督微调阶段。继续做在线强化学习后，错误购买减少了，但部分任务出现了更多重复操作。
 
-[逐题配对分析](outputs/evaluation/m6-4-paired-analysis.json) · [成功与失败案例](outputs/evaluation/m6-4-case-review.md) · [双 Judge 对比](outputs/evaluation/m7-dual-judge-codemax/model_comparison.json) · [离线复核](#离线复核)
+[逐题配对分析](outputs/evaluation/m6-4-paired-analysis.json) · [成功与失败案例](outputs/evaluation/m6-4-case-review.md) · [双 Judge 对比](outputs/evaluation/m7-dual-judge-codemax/model_comparison.json) · [训练曲线](#训练曲线) · [离线复核](#离线复核)
 
 ## Final-200 Clean 复现结果
 
@@ -39,6 +39,44 @@
 | [A](outputs/models/sft-curriculum/stage-a/adapter/train_summary.json) | 256 | 28 | 0.4225 |
 | [B](outputs/models/sft-curriculum/stage-b/adapter/train_summary.json) | 799 | 88 | 0.3597 |
 | [C](outputs/models/sft-curriculum/stage-c/adapter/train_summary.json) | 1,069 | 118 | 0.3316 |
+
+## 训练环境与资源消耗
+
+本次训练使用 **NVIDIA A800-80GB-NVLink（80 GB）**。服务器项目环境中记录的版本为 Python 3.12.3、PyTorch 2.11.0（CUDA 13.0 构建）、veRL 0.8.0、vLLM 0.25.1、Transformers 5.15.0.dev0 和 PEFT 0.20.0。这些版本来自训练后检查的环境。
+
+| 阶段 | 耗时 | 计时范围 |
+|---|---:|---|
+| SFT A | 20 分 08 秒 | 训练摘要中的 `train_runtime` |
+| SFT B | 1 小时 10 分 40 秒 | 同上 |
+| SFT C | 1 小时 34 分 51 秒 | 同上 |
+| GRPO 续训 | 14 小时 24 分 31 秒 | 从完整的 `global_step_110` 恢复到 step 500 的进度条计时 |
+
+三个 SFT 阶段合计约 **3 小时 06 分**，不含阶段间权重合并。GRPO 续训耗时不含前 110 步和此前失败重试。后续 390 步均记录了优化器更新，单步耗时中位数为 **91.09 秒**。Actor 记录的峰值已分配显存为 **52.23 GiB**，峰值预留显存为 **69.54 GiB**。预留量包含已分配部分，两项不能相加，也不能据此推算整卡峰值。
+
+### 从显存不足到完成 500 步
+
+早期尝试遇到显存不足和训练中断。最终运行降低了 rollout 显存预算与并发，调整了 Actor 计算和动态采样策略，并提高检查点保存频率。下表列出[恢复脚本](outputs/grpo-m5-5-retry2/recover_grpo.sh)中实际使用的 Hydra 覆盖项。直接使用[默认配置](configs/grpo.yaml)会得到不同设置。
+
+| 参数 | 续训值 | 作用 |
+|---|---:|---|
+| `actor_rollout_ref.rollout.gpu_memory_utilization` | `0.30` | 限制 rollout 引擎的显存预算，给训练留出空间 |
+| `actor_rollout_ref.rollout.max_num_seqs` | `4` | 限制同时处理的序列数，控制 KV 缓存压力 |
+| `actor_rollout_ref.actor.calculate_entropy` | `false` | 关闭 Actor 的熵计算 |
+| `actor_rollout_ref.model.enable_activation_offload` | `false` | 关闭激活值卸载，避免对应的主机与显卡间传输 |
+| `shopping_dynamic_sampling.max_consecutive_skipped_updates` | `50` | 动态采样连续跳过更新的上限，单位为次 |
+| `trainer.save_freq` | `10` | 每 10 步保存一次检查点，缩小中断后的回退范围 |
+
+恢复时需要完整的 `global_step_110` 目录，包括 Actor 权重、优化器状态、额外训练状态和数据加载器状态。仅有 LoRA 适配器无法原位续训。本次组合设置下成功完成训练，各项设置的独立贡献尚未通过消融实验验证。
+
+### 训练曲线
+
+![GRPO 训练与验证奖励、Actor 显存峰值、单步耗时及 SFT 三阶段损失](assets/training/training.svg)
+
+[下载逐步指标 CSV](assets/training/grpo-110-500.csv) · [查看原尺寸图表](assets/training/training.svg)
+
+- **训练奖励**取自 `critic/rewards/mean`，灰线为每步原值，蓝线为最近 20 步均值。下方三张 SFT 损失图使用各阶段独立的步数。
+- **验证奖励**取自 `val-core/shopsimulator/reward/mean@1`。step 110 为恢复起点，后续每 50 步验证一次。CSV 中空白代表该步无对应观测。
+- **检查点选择**需要区分两条训练记录。本图的续训运行到 step 500，验证奖励在 step 400 达到最高值 0.4186，step 500 为 0.3543。上方 Final-200 表格使用这条训练的最终检查点。表格中的 step 300 来自[另一条续训至 400 步的运行](outputs/models/grpo-resume-110-to-400/run_summary.json)，其验证奖励峰值为 0.4277。两者不能当成同一条训练曲线上的相邻评测结果。
 
 ## 双 Judge 轨迹分析
 
@@ -78,7 +116,7 @@ done
 | 启动服务 | 分别在两个终端运行 `bash scripts/start_environment.sh` 和 `bash scripts/serve_model.sh Qwen/Qwen3.5-2B` |
 | Baseline | 服务就绪后用 `bash scripts/evaluate.sh my-baseline` 执行正式评测 |
 | SFT | 用 `bash scripts/sft_curriculum.sh --dry-run` 检查阶段配置，确认后去掉 `--dry-run` 训练 |
-| GRPO | 准备好 Stage C 合并权重后，用 `bash scripts/grpo.sh --model outputs/models/sft-curriculum/stage-c/merged --dry-run` 检查启动参数 |
+| GRPO | 准备好 Stage C 合并权重后，用 `bash scripts/grpo.sh --model outputs/models/sft-curriculum/stage-c/merged --dry-run` 检查默认启动参数。复用上述设置时，在命令末尾加 `--` 并按 `参数=值` 传入六项覆盖值 |
 | 评测 | 依次加载待测模型，运行 `bash scripts/evaluate.sh NAME`，每次使用新的目录名。step 500 需确认 LoRA 适配器已加载 |
 
 仓库提供训练摘要、诊断、模型配置和评测记录，**不含完整模型权重或可直接恢复训练的全套检查点**。部分归档文件已将服务器绝对路径改为相对路径，[复跑审计](outputs/evaluation/m6-5-rerun-audit.json)中的原始校验值对应路径替换前的文件。
